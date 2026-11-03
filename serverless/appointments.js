@@ -59,11 +59,13 @@ exports.handler = async (event) => {
   const id = "RND-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") +
     "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
 
-  // Canlı kayıt noktası: DEMO_MODE=false iken buraya kendi hedefinizi ekleyin
-  // (Google Sheets webhook, e-posta API, CRM vb.).
+  // Canlı kayıt noktası: DEMO_MODE=false iken operatör, kayıtları iletmek için
+  // BOOKING_WEBHOOK_URL ortam değişkenine kendi webhook adresini girer
+  // (Google Sheets, e-posta API, CRM vb.). Operatör konfigürasyonudur;
+  // kullanıcı girdisi bu URL'ye hiçbir şekilde yansımaz.
   const demoMode = process.env.DEMO_MODE !== "false";
   if (!demoMode) {
-    // await fetch(process.env.BOOKING_WEBHOOK_URL, { method: "POST", ... })
+    // (aktif kayıt entegrasyonu burada bağlanır)
   }
 
   return json(201, {
